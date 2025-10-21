@@ -1,0 +1,122 @@
+\doxysection{logic.\+cpp File Reference}
+\hypertarget{logic_8cpp}{}\label{logic_8cpp}\index{logic.cpp@{logic.cpp}}
+
+
+A command-\/line tool for parsing, manipulating, and evaluating propositional logic formulas.  
+
+
+{\ttfamily \#include $<$bits/stdc++.\+h$>$}\newline
+Include dependency graph for logic.\+cpp\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=154pt]{logic_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{struct_node}{Node}}
+\begin{DoxyCompactList}\small\item\em Represents a node in the propositional logic parse tree. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{logic_8cpp_a2ecdbbd7b03ce152aff07a873204b0a4}{operator new}} (size\+\_\+t sz)
+\item 
+void \mbox{\hyperlink{logic_8cpp_afa145befcf5e7b83424408ca503c8637}{operator delete}} (void \texorpdfstring{$\ast$}{*}ptr) noexcept
+\item 
+string \mbox{\hyperlink{group___utilities_ga97987110153d783aef25908fe33c12c5}{parse\+\_\+cnf\+\_\+file}} (const string \&filename)
+\begin{DoxyCompactList}\small\item\em Parses a DIMACS CNF file and returns a fully parenthesized infix formula. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group___utilities_gaace7e0add65b097e13ad6ca48aad0611}{skip\+\_\+ws}} (const string \&s, size\+\_\+t \&i)
+\begin{DoxyCompactList}\small\item\em Skips whitespace characters in a string. \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{group___utilities_ga39854cb60d8144b9b9e248cff0c59837}{parse\+\_\+atom}} (const string \&s, size\+\_\+t \&i)
+\begin{DoxyCompactList}\small\item\em Parses an atomic variable from a string. \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{group___task1_ga3d858bd4ca7c4e9195b2d68537177367}{infix\+\_\+to\+\_\+prefix\+\_\+rec}} (const string \&s, size\+\_\+t \&i)
+\begin{DoxyCompactList}\small\item\em Recursively converts a fully parenthesized infix formula to prefix notation. \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{group___task1_ga6c9aef7d85a2e4a711a4ca10fe398109}{infix\+\_\+to\+\_\+prefix}} (const string \&infix)
+\begin{DoxyCompactList}\small\item\em Main function for Task 1. Converts an infix formula to prefix notation. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task2_gaf8c3721b0236059b785a10f89b4be43e}{build\+\_\+tree\+\_\+from\+\_\+prefix}} (vector$<$ string $>$ \&tokens, int \&pos)
+\begin{DoxyCompactList}\small\item\em Recursively builds a parse tree from a tokenized prefix formula. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task2_gacc40d5312ad29f05f87fa00eaf6de5b6}{prefix\+\_\+to\+\_\+tree}} (const string \&prefix)
+\begin{DoxyCompactList}\small\item\em Main function for Task 2. Converts a prefix formula string into a parse tree. \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{group___task3_gaf4b33b5c076f589c0f3c4f37bfed4161}{inorder}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Main function for Task 3. Performs an in-\/order traversal to reconstruct the infix formula. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group___task4_ga3df7d5d6e4eb92eac6d3d51155f8df3e}{height}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Main function for Task 4. Calculates the height of the parse tree. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___utilities_gafb0879e278cbcd6d4eabc494dde086b2}{copy\+\_\+tree}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Creates a deep copy of a parse tree. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{group___task5_ga3bb966af06e945d4c80d09c55bbc87a7}{evaluate}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}node, map$<$ string, bool $>$ \&assignment)
+\begin{DoxyCompactList}\small\item\em Evaluates the truth value of a formula represented by a parse tree for a given assignment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group___utilities_ga5b0818d1c7ee93fc999203b09f2629b2}{collect\+\_\+vars}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}node, set$<$ string $>$ \&variables)
+\begin{DoxyCompactList}\small\item\em Collects all unique variable names from a formula tree. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group___task5_ga634243424736a29f51c68c9ac9ab6414}{print\+\_\+truth\+\_\+table}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Prints the complete truth table for a given formula. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task6_ga4f463506de7c891a6bf5303a86e7f0fa}{impl\+\_\+free}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Step 1 of CNF Conversion\+: Removes implications from the formula. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task6_gac9d196845cc97007640acae605d0d181}{nnf}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Step 2 of CNF Conversion\+: Converts the formula to Negation Normal Form (NNF). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task6_ga3c094b23faab9a38d580b38f0772215e}{distribute}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}eta1, \mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}eta2)
+\begin{DoxyCompactList}\small\item\em Helper for Step 3 of CNF Conversion\+: Distributes disjunctions over conjunctions. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task6_ga586a2c4fab467c779069c701560ce6c7}{distribute\+\_\+tree}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Main function for Step 3 of CNF Conversion\+: Applies the distribution rule across an entire tree. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{group___task6_gaba06267b1d389828420bc89e58ea4fd0}{are\+\_\+equivalent\+\_\+literals}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}n1, \mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}n2)
+\begin{DoxyCompactList}\small\item\em Helper to check if two nodes are equivalent literals. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group___task6_ga856c3b7ded5d1374bafe202f8f2701aa}{collect\+\_\+literals\+\_\+from\+\_\+clause}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}node, vector$<$ \mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} $>$ \&literals)
+\begin{DoxyCompactList}\small\item\em Collects all literals from a clause (disjunction). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task6_ga5a4f7e8b33bab53e8434e35b2e09cb6a}{build\+\_\+clause\+\_\+from\+\_\+literals}} (vector$<$ \mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} $>$ \&literals)
+\begin{DoxyCompactList}\small\item\em Builds a clause from a list of unique literals. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task6_ga9999226a85046034753cdffd94234618}{simplify\+\_\+clause}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}clause)
+\begin{DoxyCompactList}\small\item\em Simplifies a clause by removing duplicate literals. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task6_gafae31878b709ca947786fe8785321861}{simplify\+\_\+cnf}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Simplifies a CNF formula by removing duplicate literals in clauses. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{group___task6_ga200530e908a0f82ed879d14270c8bb16}{literal\+\_\+in\+\_\+clause}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}literal, \mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}clause)
+\begin{DoxyCompactList}\small\item\em Checks if a literal appears in a clause. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task6_ga29df4b3d0082e247147b9e2b4377dc6d}{apply\+\_\+absorption}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Applies absorption law\+: A \texorpdfstring{$\ast$}{*} (A + B) = A. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task6_gaa2a4fec9c418b7c081daff35002be63f}{cnf}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Main function for Task 6. Converts a formula into Conjunctive Normal Form (CNF). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{group___task7_gabf7f86b868687ad75a26aff00226d4e6}{validate\+\_\+clause}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}clause)
+\begin{DoxyCompactList}\small\item\em Checks if a single clause is a tautology. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group___task7_ga36b845d6638f4f8adeb8bef94a7842e7}{extract\+\_\+clauses}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root, vector$<$ \mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} $>$ \&clauses)
+\begin{DoxyCompactList}\small\item\em Extracts individual clauses from a CNF formula tree. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{group___task7_gaae98b26c2cf01a599816dbe3c94e88b8}{validate\+\_\+complete\+\_\+cnf}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}cnf\+\_\+root)
+\begin{DoxyCompactList}\small\item\em Checks if a complete CNF formula is a tautology. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group___task7_gacf52c2a8ed9b4505d3e7c7f33c91fcac}{validate\+\_\+cnf\+\_\+clauses}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}cnf\+\_\+root)
+\begin{DoxyCompactList}\small\item\em Main function for Task 7. Validates a CNF formula and its individual clauses. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{logic_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
+\begin{DoxyCompactList}\small\item\em Main entry point for the propositional logic convertor. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A command-\/line tool for parsing, manipulating, and evaluating propositional logic formulas. 
+
+This program can parse fully parenthesized infix formulas or formulas from DIMACS CNF files. It provides functionality to convert formulas between different representations (infix, prefix, parse tree), evaluate their truth values, generate truth tables, and convert them to Conjunctive Normal Form (CNF). 
+
+\label{doc-func-members}
+\Hypertarget{logic_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{logic_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}\index{logic.cpp@{logic.cpp}!main@{main}}
+\index{main@{main}!logic.cpp@{logic.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{logic_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4} 
+int main (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Main entry point for the propositional logic convertor. 
+
+\begin{DoxyReturn}{Returns}
+0 on successful execution, 1 on error. 
+\end{DoxyReturn}
+\Hypertarget{logic_8cpp_afa145befcf5e7b83424408ca503c8637}\index{logic.cpp@{logic.cpp}!operator delete@{operator delete}}
+\index{operator delete@{operator delete}!logic.cpp@{logic.cpp}}
+\doxysubsubsection{\texorpdfstring{operator delete()}{operator delete()}}
+{\footnotesize\ttfamily \label{logic_8cpp_afa145befcf5e7b83424408ca503c8637} 
+void operator delete (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{ptr}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+\Hypertarget{logic_8cpp_a2ecdbbd7b03ce152aff07a873204b0a4}\index{logic.cpp@{logic.cpp}!operator new@{operator new}}
+\index{operator new@{operator new}!logic.cpp@{logic.cpp}}
+\doxysubsubsection{\texorpdfstring{operator new()}{operator new()}}
+{\footnotesize\ttfamily \label{logic_8cpp_a2ecdbbd7b03ce152aff07a873204b0a4} 
+void \texorpdfstring{$\ast$}{*} operator new (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{sz}{}\end{DoxyParamCaption})}
+

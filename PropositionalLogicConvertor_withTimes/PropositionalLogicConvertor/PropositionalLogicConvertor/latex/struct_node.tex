@@ -1,0 +1,95 @@
+\doxysection{Node Struct Reference}
+\hypertarget{struct_node}{}\label{struct_node}\index{Node@{Node}}
+
+
+Represents a node in the propositional logic parse tree.  
+
+
+
+
+Collaboration diagram for Node\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=162pt]{struct_node__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{struct_node_a1b83dc8df1559ea9363dbe35e3c4eb2c}{Node}} (string v)
+\begin{DoxyCompactList}\small\item\em Construct a new \doxylink{struct_node}{Node} object. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+string \mbox{\hyperlink{struct_node_adfa796ddff1e2c60ff81f657869c18f8}{val}}
+\begin{DoxyCompactList}\small\item\em The value of the node (operator or variable). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_node_ab8c667ac8fdb120ed4c031682a9cdaee}{left}}
+\begin{DoxyCompactList}\small\item\em Pointer to the left child. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{struct_node_a7328862eaa6dea28018326549b3294d3}{right}}
+\begin{DoxyCompactList}\small\item\em Pointer to the right child. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a node in the propositional logic parse tree. 
+
+This struct is the core data structure. Each node can be an operator ({\ttfamily +}, {\ttfamily \texorpdfstring{$\ast$}{*}}, {\ttfamily \texorpdfstring{$\sim$}{\string~}}, {\ttfamily \texorpdfstring{$>$}{>}}), or an atomic variable. 
+
+\label{doc-constructors}
+\Hypertarget{struct_node_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{struct_node_a1b83dc8df1559ea9363dbe35e3c4eb2c}\index{Node@{Node}!Node@{Node}}
+\index{Node@{Node}!Node@{Node}}
+\doxysubsubsection{\texorpdfstring{Node()}{Node()}}
+{\footnotesize\ttfamily \label{struct_node_a1b83dc8df1559ea9363dbe35e3c4eb2c} 
+Node\+::\+Node (\begin{DoxyParamCaption}\item[{string}]{v}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Construct a new \doxylink{struct_node}{Node} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em v} & The value for the node. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-variable-members}
+\Hypertarget{struct_node_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_node_ab8c667ac8fdb120ed4c031682a9cdaee}\index{Node@{Node}!left@{left}}
+\index{left@{left}!Node@{Node}}
+\doxysubsubsection{\texorpdfstring{left}{left}}
+{\footnotesize\ttfamily \label{struct_node_ab8c667ac8fdb120ed4c031682a9cdaee} 
+\mbox{\hyperlink{struct_node}{Node}}\texorpdfstring{$\ast$}{*} Node\+::left}
+
+
+
+Pointer to the left child. 
+
+\Hypertarget{struct_node_a7328862eaa6dea28018326549b3294d3}\index{Node@{Node}!right@{right}}
+\index{right@{right}!Node@{Node}}
+\doxysubsubsection{\texorpdfstring{right}{right}}
+{\footnotesize\ttfamily \label{struct_node_a7328862eaa6dea28018326549b3294d3} 
+\mbox{\hyperlink{struct_node}{Node}}\texorpdfstring{$\ast$}{*} Node\+::right}
+
+
+
+Pointer to the right child. 
+
+\Hypertarget{struct_node_adfa796ddff1e2c60ff81f657869c18f8}\index{Node@{Node}!val@{val}}
+\index{val@{val}!Node@{Node}}
+\doxysubsubsection{\texorpdfstring{val}{val}}
+{\footnotesize\ttfamily \label{struct_node_adfa796ddff1e2c60ff81f657869c18f8} 
+string Node\+::val}
+
+
+
+The value of the node (operator or variable). 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{logic_8cpp}{logic.\+cpp}}\end{DoxyCompactItemize}

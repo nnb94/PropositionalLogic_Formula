@@ -1,0 +1,111 @@
+\doxysection{Formula Conversions }
+\hypertarget{group___conversions}{}\label{group___conversions}\index{Formula Conversions@{Formula Conversions}}
+
+
+Functions to convert between infix, prefix, and parse tree representations.  
+
+
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+string \mbox{\hyperlink{group___conversions_ga3d858bd4ca7c4e9195b2d68537177367}{infix\+\_\+to\+\_\+prefix\+\_\+rec}} (const string \&s, size\+\_\+t \&i)
+\begin{DoxyCompactList}\small\item\em Recursively converts a fully parenthesized infix formula to prefix notation. \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{group___conversions_ga6c9aef7d85a2e4a711a4ca10fe398109}{infix\+\_\+to\+\_\+prefix}} (const string \&infix)
+\begin{DoxyCompactList}\small\item\em Converts a fully parenthesized infix formula to prefix notation. (Task 1) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___conversions_gaf8c3721b0236059b785a10f89b4be43e}{build\+\_\+tree\+\_\+from\+\_\+prefix}} (vector$<$ string $>$ \&tokens, int \&pos)
+\begin{DoxyCompactList}\small\item\em Recursively builds a parse tree from a tokenized prefix formula. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___conversions_gacc40d5312ad29f05f87fa00eaf6de5b6}{prefix\+\_\+to\+\_\+tree}} (const string \&prefix)
+\begin{DoxyCompactList}\small\item\em Converts a prefix formula string into a parse tree. (Task 2) \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Functions to convert between infix, prefix, and parse tree representations. 
+
+This module covers the core conversions that form the basis of the formula processing pipeline.
+\begin{DoxyItemize}
+\item {\bfseries{Task 1\+:}} The \doxylink{group___conversions_ga6c9aef7d85a2e4a711a4ca10fe398109}{infix\+\_\+to\+\_\+prefix()} function converts standard infix formulas to prefix notation.
+\item {\bfseries{Task 2\+:}} The \doxylink{group___conversions_gacc40d5312ad29f05f87fa00eaf6de5b6}{prefix\+\_\+to\+\_\+tree()} function takes the prefix notation and builds the essential in-\/memory tree data structure. 
+\end{DoxyItemize}
+
+\label{doc-func-members}
+\Hypertarget{group___conversions_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group___conversions_gaf8c3721b0236059b785a10f89b4be43e}\index{Formula Conversions@{Formula Conversions}!build\_tree\_from\_prefix@{build\_tree\_from\_prefix}}
+\index{build\_tree\_from\_prefix@{build\_tree\_from\_prefix}!Formula Conversions@{Formula Conversions}}
+\doxysubsubsection{\texorpdfstring{build\_tree\_from\_prefix()}{build\_tree\_from\_prefix()}}
+{\footnotesize\ttfamily \label{group___conversions_gaf8c3721b0236059b785a10f89b4be43e} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} build\+\_\+tree\+\_\+from\+\_\+prefix (\begin{DoxyParamCaption}\item[{vector$<$ string $>$ \&}]{tokens}{, }\item[{int \&}]{pos}{}\end{DoxyParamCaption})}
+
+
+
+Recursively builds a parse tree from a tokenized prefix formula. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em tokens} & A vector of tokens from the prefix formula. \\
+\hline
+{\em pos} & A reference to the current position in the token vector. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the root of the constructed subtree. 
+\end{DoxyReturn}
+\Hypertarget{group___conversions_ga6c9aef7d85a2e4a711a4ca10fe398109}\index{Formula Conversions@{Formula Conversions}!infix\_to\_prefix@{infix\_to\_prefix}}
+\index{infix\_to\_prefix@{infix\_to\_prefix}!Formula Conversions@{Formula Conversions}}
+\doxysubsubsection{\texorpdfstring{infix\_to\_prefix()}{infix\_to\_prefix()}}
+{\footnotesize\ttfamily \label{group___conversions_ga6c9aef7d85a2e4a711a4ca10fe398109} 
+string infix\+\_\+to\+\_\+prefix (\begin{DoxyParamCaption}\item[{const string \&}]{infix}{}\end{DoxyParamCaption})}
+
+
+
+Converts a fully parenthesized infix formula to prefix notation. (Task 1) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em infix} & The infix formula string. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The corresponding prefix formula string. 
+\end{DoxyReturn}
+\Hypertarget{group___conversions_ga3d858bd4ca7c4e9195b2d68537177367}\index{Formula Conversions@{Formula Conversions}!infix\_to\_prefix\_rec@{infix\_to\_prefix\_rec}}
+\index{infix\_to\_prefix\_rec@{infix\_to\_prefix\_rec}!Formula Conversions@{Formula Conversions}}
+\doxysubsubsection{\texorpdfstring{infix\_to\_prefix\_rec()}{infix\_to\_prefix\_rec()}}
+{\footnotesize\ttfamily \label{group___conversions_ga3d858bd4ca7c4e9195b2d68537177367} 
+string infix\+\_\+to\+\_\+prefix\+\_\+rec (\begin{DoxyParamCaption}\item[{const string \&}]{s}{, }\item[{size\+\_\+t \&}]{i}{}\end{DoxyParamCaption})}
+
+
+
+Recursively converts a fully parenthesized infix formula to prefix notation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & The infix formula string. \\
+\hline
+{\em i} & A reference to the current position in the string. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The prefix representation of the subformula. 
+\end{DoxyReturn}
+\Hypertarget{group___conversions_gacc40d5312ad29f05f87fa00eaf6de5b6}\index{Formula Conversions@{Formula Conversions}!prefix\_to\_tree@{prefix\_to\_tree}}
+\index{prefix\_to\_tree@{prefix\_to\_tree}!Formula Conversions@{Formula Conversions}}
+\doxysubsubsection{\texorpdfstring{prefix\_to\_tree()}{prefix\_to\_tree()}}
+{\footnotesize\ttfamily \label{group___conversions_gacc40d5312ad29f05f87fa00eaf6de5b6} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} prefix\+\_\+to\+\_\+tree (\begin{DoxyParamCaption}\item[{const string \&}]{prefix}{}\end{DoxyParamCaption})}
+
+
+
+Converts a prefix formula string into a parse tree. (Task 2) 
+
+\begin{DoxyNote}{Note}
+The unary operator {\ttfamily \texorpdfstring{$\sim$}{\string~}} is stored with its operand as the RIGHT child. 
+\end{DoxyNote}
+
+\begin{DoxyParams}{Parameters}
+{\em prefix} & The prefix formula string. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the root of the parse tree. 
+\end{DoxyReturn}

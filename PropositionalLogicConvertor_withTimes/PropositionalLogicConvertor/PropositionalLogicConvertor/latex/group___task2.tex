@@ -1,0 +1,62 @@
+\doxysection{Task 2\+: Prefix to Parse Tree }
+\hypertarget{group___task2}{}\label{group___task2}\index{Task 2: Prefix to Parse Tree@{Task 2: Prefix to Parse Tree}}
+
+
+Functions for Task 2\+: Building a parse tree from a prefix formula.  
+
+
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task2_gaf8c3721b0236059b785a10f89b4be43e}{build\+\_\+tree\+\_\+from\+\_\+prefix}} (vector$<$ string $>$ \&tokens, int \&pos)
+\begin{DoxyCompactList}\small\item\em Recursively builds a parse tree from a tokenized prefix formula. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task2_gacc40d5312ad29f05f87fa00eaf6de5b6}{prefix\+\_\+to\+\_\+tree}} (const string \&prefix)
+\begin{DoxyCompactList}\small\item\em Main function for Task 2. Converts a prefix formula string into a parse tree. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Functions for Task 2\+: Building a parse tree from a prefix formula. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group___task2_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group___task2_gaf8c3721b0236059b785a10f89b4be43e}\index{Task 2: Prefix to Parse Tree@{Task 2: Prefix to Parse Tree}!build\_tree\_from\_prefix@{build\_tree\_from\_prefix}}
+\index{build\_tree\_from\_prefix@{build\_tree\_from\_prefix}!Task 2: Prefix to Parse Tree@{Task 2: Prefix to Parse Tree}}
+\doxysubsubsection{\texorpdfstring{build\_tree\_from\_prefix()}{build\_tree\_from\_prefix()}}
+{\footnotesize\ttfamily \label{group___task2_gaf8c3721b0236059b785a10f89b4be43e} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} build\+\_\+tree\+\_\+from\+\_\+prefix (\begin{DoxyParamCaption}\item[{vector$<$ string $>$ \&}]{tokens}{, }\item[{int \&}]{pos}{}\end{DoxyParamCaption})}
+
+
+
+Recursively builds a parse tree from a tokenized prefix formula. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em tokens} & A vector of tokens from the prefix formula. \\
+\hline
+{\em pos} & A reference to the current position in the token vector. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the root of the constructed subtree. 
+\end{DoxyReturn}
+\Hypertarget{group___task2_gacc40d5312ad29f05f87fa00eaf6de5b6}\index{Task 2: Prefix to Parse Tree@{Task 2: Prefix to Parse Tree}!prefix\_to\_tree@{prefix\_to\_tree}}
+\index{prefix\_to\_tree@{prefix\_to\_tree}!Task 2: Prefix to Parse Tree@{Task 2: Prefix to Parse Tree}}
+\doxysubsubsection{\texorpdfstring{prefix\_to\_tree()}{prefix\_to\_tree()}}
+{\footnotesize\ttfamily \label{group___task2_gacc40d5312ad29f05f87fa00eaf6de5b6} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} prefix\+\_\+to\+\_\+tree (\begin{DoxyParamCaption}\item[{const string \&}]{prefix}{}\end{DoxyParamCaption})}
+
+
+
+Main function for Task 2. Converts a prefix formula string into a parse tree. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em prefix} & The prefix formula string. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the root of the parse tree. 
+\end{DoxyReturn}

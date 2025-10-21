@@ -1,0 +1,84 @@
+\doxysection{Tree Operations }
+\hypertarget{group___tree_operations}{}\label{group___tree_operations}\index{Tree Operations@{Tree Operations}}
+
+
+Functions for traversing, analyzing, and manipulating the parse tree.  
+
+
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+string \mbox{\hyperlink{group___tree_operations_gaf4b33b5c076f589c0f3c4f37bfed4161}{inorder}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Performs an in-\/order traversal of the parse tree to reconstruct the infix formula. (Task 3) \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group___tree_operations_ga3df7d5d6e4eb92eac6d3d51155f8df3e}{height}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Calculates the height of the parse tree. (Task 4) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___tree_operations_gafb0879e278cbcd6d4eabc494dde086b2}{copy\+\_\+tree}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Creates a deep copy of a parse tree. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Functions for traversing, analyzing, and manipulating the parse tree. 
+
+A collection of functions for working with the parse tree once it has been constructed.
+\begin{DoxyItemize}
+\item {\bfseries{Task 3\+:}} The \doxylink{group___tree_operations_gaf4b33b5c076f589c0f3c4f37bfed4161}{inorder()} function traverses the tree to verify its structure by converting it back to an infix string.
+\item {\bfseries{Task 4\+:}} The \doxylink{group___tree_operations_ga3df7d5d6e4eb92eac6d3d51155f8df3e}{height()} function analyzes the tree to determine its depth. 
+\end{DoxyItemize}
+
+\label{doc-func-members}
+\Hypertarget{group___tree_operations_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group___tree_operations_gafb0879e278cbcd6d4eabc494dde086b2}\index{Tree Operations@{Tree Operations}!copy\_tree@{copy\_tree}}
+\index{copy\_tree@{copy\_tree}!Tree Operations@{Tree Operations}}
+\doxysubsubsection{\texorpdfstring{copy\_tree()}{copy\_tree()}}
+{\footnotesize\ttfamily \label{group___tree_operations_gafb0879e278cbcd6d4eabc494dde086b2} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} copy\+\_\+tree (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{root}{}\end{DoxyParamCaption})}
+
+
+
+Creates a deep copy of a parse tree. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em root} & The root of the tree to copy. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the root of the new, copied tree. 
+\end{DoxyReturn}
+\Hypertarget{group___tree_operations_ga3df7d5d6e4eb92eac6d3d51155f8df3e}\index{Tree Operations@{Tree Operations}!height@{height}}
+\index{height@{height}!Tree Operations@{Tree Operations}}
+\doxysubsubsection{\texorpdfstring{height()}{height()}}
+{\footnotesize\ttfamily \label{group___tree_operations_ga3df7d5d6e4eb92eac6d3d51155f8df3e} 
+int height (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{root}{}\end{DoxyParamCaption})}
+
+
+
+Calculates the height of the parse tree. (Task 4) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em root} & The root of the tree. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The height of the tree. 
+\end{DoxyReturn}
+\Hypertarget{group___tree_operations_gaf4b33b5c076f589c0f3c4f37bfed4161}\index{Tree Operations@{Tree Operations}!inorder@{inorder}}
+\index{inorder@{inorder}!Tree Operations@{Tree Operations}}
+\doxysubsubsection{\texorpdfstring{inorder()}{inorder()}}
+{\footnotesize\ttfamily \label{group___tree_operations_gaf4b33b5c076f589c0f3c4f37bfed4161} 
+string inorder (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{root}{}\end{DoxyParamCaption})}
+
+
+
+Performs an in-\/order traversal of the parse tree to reconstruct the infix formula. (Task 3) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em root} & The root of the tree to traverse. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The fully parenthesized infix formula string. 
+\end{DoxyReturn}

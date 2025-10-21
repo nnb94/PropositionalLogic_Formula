@@ -1,0 +1,96 @@
+\doxysection{Task 7\+: CNF Validation }
+\hypertarget{group___task7}{}\label{group___task7}\index{Task 7: CNF Validation@{Task 7: CNF Validation}}
+
+
+Functions for Task 7\+: Validating CNF formulas and their clauses.  
+
+
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{group___task7_gabf7f86b868687ad75a26aff00226d4e6}{validate\+\_\+clause}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}clause)
+\begin{DoxyCompactList}\small\item\em Checks if a single clause is a tautology. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group___task7_ga36b845d6638f4f8adeb8bef94a7842e7}{extract\+\_\+clauses}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root, vector$<$ \mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} $>$ \&clauses)
+\begin{DoxyCompactList}\small\item\em Extracts individual clauses from a CNF formula tree. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{group___task7_gaae98b26c2cf01a599816dbe3c94e88b8}{validate\+\_\+complete\+\_\+cnf}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}cnf\+\_\+root)
+\begin{DoxyCompactList}\small\item\em Checks if a complete CNF formula is a tautology. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group___task7_gacf52c2a8ed9b4505d3e7c7f33c91fcac}{validate\+\_\+cnf\+\_\+clauses}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}cnf\+\_\+root)
+\begin{DoxyCompactList}\small\item\em Main function for Task 7. Validates a CNF formula and its individual clauses. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Functions for Task 7\+: Validating CNF formulas and their clauses. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group___task7_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group___task7_ga36b845d6638f4f8adeb8bef94a7842e7}\index{Task 7: CNF Validation@{Task 7: CNF Validation}!extract\_clauses@{extract\_clauses}}
+\index{extract\_clauses@{extract\_clauses}!Task 7: CNF Validation@{Task 7: CNF Validation}}
+\doxysubsubsection{\texorpdfstring{extract\_clauses()}{extract\_clauses()}}
+{\footnotesize\ttfamily \label{group___task7_ga36b845d6638f4f8adeb8bef94a7842e7} 
+void extract\+\_\+clauses (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{root}{, }\item[{vector$<$ \mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} $>$ \&}]{clauses}{}\end{DoxyParamCaption})}
+
+
+
+Extracts individual clauses from a CNF formula tree. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em root} & The root of the CNF formula tree. \\
+\hline
+{\em clauses} & A reference to a vector where pointers to clause subtrees will be stored. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group___task7_gabf7f86b868687ad75a26aff00226d4e6}\index{Task 7: CNF Validation@{Task 7: CNF Validation}!validate\_clause@{validate\_clause}}
+\index{validate\_clause@{validate\_clause}!Task 7: CNF Validation@{Task 7: CNF Validation}}
+\doxysubsubsection{\texorpdfstring{validate\_clause()}{validate\_clause()}}
+{\footnotesize\ttfamily \label{group___task7_gabf7f86b868687ad75a26aff00226d4e6} 
+bool validate\+\_\+clause (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{clause}{}\end{DoxyParamCaption})}
+
+
+
+Checks if a single clause is a tautology. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em clause} & A pointer to the root of the clause\textquotesingle{}s parse tree. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+{\ttfamily true} if the clause is a tautology, {\ttfamily false} otherwise. 
+\end{DoxyReturn}
+\Hypertarget{group___task7_gacf52c2a8ed9b4505d3e7c7f33c91fcac}\index{Task 7: CNF Validation@{Task 7: CNF Validation}!validate\_cnf\_clauses@{validate\_cnf\_clauses}}
+\index{validate\_cnf\_clauses@{validate\_cnf\_clauses}!Task 7: CNF Validation@{Task 7: CNF Validation}}
+\doxysubsubsection{\texorpdfstring{validate\_cnf\_clauses()}{validate\_cnf\_clauses()}}
+{\footnotesize\ttfamily \label{group___task7_gacf52c2a8ed9b4505d3e7c7f33c91fcac} 
+void validate\+\_\+cnf\+\_\+clauses (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{cnf\+\_\+root}{}\end{DoxyParamCaption})}
+
+
+
+Main function for Task 7. Validates a CNF formula and its individual clauses. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em cnf\+\_\+root} & The root of the CNF formula\textquotesingle{}s parse tree. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group___task7_gaae98b26c2cf01a599816dbe3c94e88b8}\index{Task 7: CNF Validation@{Task 7: CNF Validation}!validate\_complete\_cnf@{validate\_complete\_cnf}}
+\index{validate\_complete\_cnf@{validate\_complete\_cnf}!Task 7: CNF Validation@{Task 7: CNF Validation}}
+\doxysubsubsection{\texorpdfstring{validate\_complete\_cnf()}{validate\_complete\_cnf()}}
+{\footnotesize\ttfamily \label{group___task7_gaae98b26c2cf01a599816dbe3c94e88b8} 
+bool validate\+\_\+complete\+\_\+cnf (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{cnf\+\_\+root}{}\end{DoxyParamCaption})}
+
+
+
+Checks if a complete CNF formula is a tautology. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em cnf\+\_\+root} & The root of the CNF formula tree. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+{\ttfamily true} if the formula is a tautology, {\ttfamily false} otherwise. 
+\end{DoxyReturn}

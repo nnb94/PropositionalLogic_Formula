@@ -1,0 +1,37 @@
+\chapter{Propositional Logic Converter Documentation }
+\hypertarget{index}{}\label{index}\index{Propositional Logic Converter Documentation@{Propositional Logic Converter Documentation}}
+\hypertarget{index_intro_sec}{}\doxysection{\texorpdfstring{Introduction}{Introduction}}\label{index_intro_sec}
+Welcome to the documentation for the Propositional Logic Converter. This tool parses, manipulates, and evaluates propositional logic formulas from the command line. You can explore the full documentation for all files, classes, and functions using the navigation bar above.\hypertarget{index_usage_sec}{}\doxysection{\texorpdfstring{How to Use}{How to Use}}\label{index_usage_sec}
+\hypertarget{index_compile_sec}{}\doxysubsection{\texorpdfstring{Compilation}{Compilation}}\label{index_compile_sec}
+To compile the program, use a C++ compiler like g++. Make sure to use a modern C++ standard (e.\+g., C++11 or later) as the code includes headers like {\ttfamily \texorpdfstring{$<$}{<}bits/stdc++.h\texorpdfstring{$>$}{>}}. 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{g++\ logic.cpp\ -\/o\ logic.exe}
+
+\end{DoxyCode}
+\hypertarget{index_run_sec}{}\doxysubsection{\texorpdfstring{Running the Program}{Running the Program}}\label{index_run_sec}
+Run the compiled executable from your terminal\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{./logic.exe}
+
+\end{DoxyCode}
+\hypertarget{index_input_sec}{}\doxysubsection{\texorpdfstring{Providing Input}{Providing Input}}\label{index_input_sec}
+The program will first ask you to choose an input mode\+:
+\begin{DoxyEnumerate}
+\item {\bfseries{Manual Input\+:}} Select {\ttfamily 1} to type in your own fully parenthesized infix formula.
+\end{DoxyEnumerate}
+\begin{DoxyItemize}
+\item {\bfseries{Example\+:}} {\ttfamily ( ( p \texorpdfstring{$>$}{>} q ) \texorpdfstring{$\ast$}{*} p )}
+\item {\bfseries{Operators\+:}} {\ttfamily +} (OR), {\ttfamily \texorpdfstring{$\ast$}{*}} (AND), {\ttfamily \texorpdfstring{$\sim$}{\string~}} (NOT), {\ttfamily \texorpdfstring{$>$}{>}} (IMPLIES).
+\item {\bfseries{Atoms\+:}} Variable names (e.\+g., {\ttfamily p}, {\ttfamily q}, {\ttfamily my\+\_\+var}).
+\end{DoxyItemize}
+\begin{DoxyEnumerate}
+\item {\bfseries{Load from .cnf file\+:}} Select {\ttfamily 2} to provide the filename of a file in DIMACS CNF format. The program will parse this file into a single logic formula.
+\end{DoxyEnumerate}
+
+The program will then execute all tasks (Infix to Prefix, Tree construction, Evaluation, CNF conversion, etc.) based on your input.\hypertarget{index_authors_sec}{}\doxysection{\texorpdfstring{Authors}{Authors}}\label{index_authors_sec}
+
+\begin{DoxyItemize}
+\item Vedansh Raj Jadoun 2023B3\+A71347H
+\item Satvik Sharma 2023B3\+A71081H
+\item Nirvan Nilav Bhagabati 2023B3\+A71078H 
+\end{DoxyItemize}

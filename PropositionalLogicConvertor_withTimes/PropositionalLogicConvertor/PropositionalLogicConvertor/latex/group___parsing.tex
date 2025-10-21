@@ -1,0 +1,95 @@
+\doxysection{Task 1\+: File and String Parsing }
+\hypertarget{group___parsing}{}\label{group___parsing}\index{Task 1: File and String Parsing@{Task 1: File and String Parsing}}
+
+
+Functions for parsing formulas from various sources.  
+
+
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+string \mbox{\hyperlink{group___parsing_ga97987110153d783aef25908fe33c12c5}{parse\+\_\+cnf\+\_\+file}} (const string \&filename)
+\begin{DoxyCompactList}\small\item\em Parses a DIMACS CNF file and returns a fully parenthesized infix formula. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group___parsing_gaace7e0add65b097e13ad6ca48aad0611}{skip\+\_\+ws}} (const string \&s, size\+\_\+t \&i)
+\begin{DoxyCompactList}\small\item\em Skips whitespace characters in a string. \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{group___parsing_ga39854cb60d8144b9b9e248cff0c59837}{parse\+\_\+atom}} (const string \&s, size\+\_\+t \&i)
+\begin{DoxyCompactList}\small\item\em Parses an atomic variable from a string. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Functions for parsing formulas from various sources. 
+
+This module includes the {\ttfamily \doxylink{group___parsing_ga97987110153d783aef25908fe33c12c5}{parse\+\_\+cnf\+\_\+file()}} function for handling {\ttfamily .cnf} files as one of the primary input methods, along with helper utilities for string manipulation during parsing. 
+
+\label{doc-func-members}
+\Hypertarget{group___parsing_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group___parsing_ga39854cb60d8144b9b9e248cff0c59837}\index{Task 1: File and String Parsing@{Task 1: File and String Parsing}!parse\_atom@{parse\_atom}}
+\index{parse\_atom@{parse\_atom}!Task 1: File and String Parsing@{Task 1: File and String Parsing}}
+\doxysubsubsection{\texorpdfstring{parse\_atom()}{parse\_atom()}}
+{\footnotesize\ttfamily \label{group___parsing_ga39854cb60d8144b9b9e248cff0c59837} 
+string parse\+\_\+atom (\begin{DoxyParamCaption}\item[{const string \&}]{s}{, }\item[{size\+\_\+t \&}]{i}{}\end{DoxyParamCaption})}
+
+
+
+Parses an atomic variable from a string. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & The input string. \\
+\hline
+{\em i} & A reference to the current index in the string. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The parsed atom (variable name). 
+\end{DoxyReturn}
+\Hypertarget{group___parsing_ga97987110153d783aef25908fe33c12c5}\index{Task 1: File and String Parsing@{Task 1: File and String Parsing}!parse\_cnf\_file@{parse\_cnf\_file}}
+\index{parse\_cnf\_file@{parse\_cnf\_file}!Task 1: File and String Parsing@{Task 1: File and String Parsing}}
+\doxysubsubsection{\texorpdfstring{parse\_cnf\_file()}{parse\_cnf\_file()}}
+{\footnotesize\ttfamily \label{group___parsing_ga97987110153d783aef25908fe33c12c5} 
+string parse\+\_\+cnf\+\_\+file (\begin{DoxyParamCaption}\item[{const string \&}]{filename}{}\end{DoxyParamCaption})}
+
+
+
+Parses a DIMACS CNF file and returns a fully parenthesized infix formula. 
+
+This function reads a file in DIMACS CNF format, ignoring comments and the header line. It converts each clause into a disjunction (+) and combines all clauses with conjunctions (\texorpdfstring{$\ast$}{*}). Variables are named X1, X2, etc. based on their integer representation.
+\begin{DoxyItemize}
+\item 
+\begin{DoxyParams}{Parameters}
+{\em filename} & The path to the .cnf file. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A string containing the fully parenthesized infix formula, or an empty string on error.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Operators used\+:
+\end{DoxyNote}
+
+\item {\ttfamily +} \+: OR (Disjunction)
+\item {\ttfamily \texorpdfstring{$\ast$}{*}} \+: AND (Conjunction)
+\item {\ttfamily \texorpdfstring{$\sim$}{\string~}} \+: NOT (Negation)
+\end{DoxyItemize}
+
+\begin{DoxyParagraph}{Example DIMACS clause\+:}
+{\ttfamily 1 -\/3 4 0} becomes {\ttfamily ( ( X1 + ( \texorpdfstring{$\sim$}{\string~} X3 ) ) + X4 )} 
+\end{DoxyParagraph}
+\Hypertarget{group___parsing_gaace7e0add65b097e13ad6ca48aad0611}\index{Task 1: File and String Parsing@{Task 1: File and String Parsing}!skip\_ws@{skip\_ws}}
+\index{skip\_ws@{skip\_ws}!Task 1: File and String Parsing@{Task 1: File and String Parsing}}
+\doxysubsubsection{\texorpdfstring{skip\_ws()}{skip\_ws()}}
+{\footnotesize\ttfamily \label{group___parsing_gaace7e0add65b097e13ad6ca48aad0611} 
+void skip\+\_\+ws (\begin{DoxyParamCaption}\item[{const string \&}]{s}{, }\item[{size\+\_\+t \&}]{i}{}\end{DoxyParamCaption})}
+
+
+
+Skips whitespace characters in a string. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & The input string. \\
+\hline
+{\em i} & A reference to the current index in the string, which will be advanced past whitespace. \\
+\hline
+\end{DoxyParams}

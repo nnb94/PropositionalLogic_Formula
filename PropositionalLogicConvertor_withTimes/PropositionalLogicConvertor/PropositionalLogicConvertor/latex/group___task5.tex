@@ -1,0 +1,59 @@
+\doxysection{Task 5\+: Formula Evaluation and Truth Table }
+\hypertarget{group___task5}{}\label{group___task5}\index{Task 5: Formula Evaluation and Truth Table@{Task 5: Formula Evaluation and Truth Table}}
+
+
+Functions for Task 5\+: Evaluating formulas and generating truth tables.  
+
+
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{group___task5_ga3bb966af06e945d4c80d09c55bbc87a7}{evaluate}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}node, map$<$ string, bool $>$ \&assignment)
+\begin{DoxyCompactList}\small\item\em Evaluates the truth value of a formula represented by a parse tree for a given assignment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group___task5_ga634243424736a29f51c68c9ac9ab6414}{print\+\_\+truth\+\_\+table}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Prints the complete truth table for a given formula. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Functions for Task 5\+: Evaluating formulas and generating truth tables. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group___task5_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group___task5_ga3bb966af06e945d4c80d09c55bbc87a7}\index{Task 5: Formula Evaluation and Truth Table@{Task 5: Formula Evaluation and Truth Table}!evaluate@{evaluate}}
+\index{evaluate@{evaluate}!Task 5: Formula Evaluation and Truth Table@{Task 5: Formula Evaluation and Truth Table}}
+\doxysubsubsection{\texorpdfstring{evaluate()}{evaluate()}}
+{\footnotesize\ttfamily \label{group___task5_ga3bb966af06e945d4c80d09c55bbc87a7} 
+bool evaluate (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{node}{, }\item[{map$<$ string, bool $>$ \&}]{assignment}{}\end{DoxyParamCaption})}
+
+
+
+Evaluates the truth value of a formula represented by a parse tree for a given assignment. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em node} & The root of the formula\textquotesingle{}s parse tree. \\
+\hline
+{\em assignment} & A map from variable names to their boolean truth values. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+{\ttfamily true} if the formula evaluates to true, {\ttfamily false} otherwise. 
+\end{DoxyReturn}
+\Hypertarget{group___task5_ga634243424736a29f51c68c9ac9ab6414}\index{Task 5: Formula Evaluation and Truth Table@{Task 5: Formula Evaluation and Truth Table}!print\_truth\_table@{print\_truth\_table}}
+\index{print\_truth\_table@{print\_truth\_table}!Task 5: Formula Evaluation and Truth Table@{Task 5: Formula Evaluation and Truth Table}}
+\doxysubsubsection{\texorpdfstring{print\_truth\_table()}{print\_truth\_table()}}
+{\footnotesize\ttfamily \label{group___task5_ga634243424736a29f51c68c9ac9ab6414} 
+void print\+\_\+truth\+\_\+table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{root}{}\end{DoxyParamCaption})}
+
+
+
+Prints the complete truth table for a given formula. 
+
+Iterates through all 2\texorpdfstring{$^\wedge$}{\string^}n possible truth assignments and prints the result for each. 
+\begin{DoxyParams}{Parameters}
+{\em root} & The root of the formula\textquotesingle{}s parse tree. \\
+\hline
+\end{DoxyParams}

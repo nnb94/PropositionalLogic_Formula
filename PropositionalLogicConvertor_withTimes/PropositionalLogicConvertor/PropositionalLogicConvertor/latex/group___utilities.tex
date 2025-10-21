@@ -1,0 +1,125 @@
+\doxysection{Core Data Structures and Utilities }
+\hypertarget{group___utilities}{}\label{group___utilities}\index{Core Data Structures and Utilities@{Core Data Structures and Utilities}}
+
+
+Fundamental components and helper functions used across all tasks.  
+
+
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{struct_node}{Node}}
+\begin{DoxyCompactList}\small\item\em Represents a node in the propositional logic parse tree. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+string \mbox{\hyperlink{group___utilities_ga97987110153d783aef25908fe33c12c5}{parse\+\_\+cnf\+\_\+file}} (const string \&filename)
+\begin{DoxyCompactList}\small\item\em Parses a DIMACS CNF file and returns a fully parenthesized infix formula. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group___utilities_gaace7e0add65b097e13ad6ca48aad0611}{skip\+\_\+ws}} (const string \&s, size\+\_\+t \&i)
+\begin{DoxyCompactList}\small\item\em Skips whitespace characters in a string. \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{group___utilities_ga39854cb60d8144b9b9e248cff0c59837}{parse\+\_\+atom}} (const string \&s, size\+\_\+t \&i)
+\begin{DoxyCompactList}\small\item\em Parses an atomic variable from a string. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___utilities_gafb0879e278cbcd6d4eabc494dde086b2}{copy\+\_\+tree}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Creates a deep copy of a parse tree. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group___utilities_ga5b0818d1c7ee93fc999203b09f2629b2}{collect\+\_\+vars}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}node, set$<$ string $>$ \&variables)
+\begin{DoxyCompactList}\small\item\em Collects all unique variable names from a formula tree. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Fundamental components and helper functions used across all tasks. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group___utilities_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group___utilities_ga5b0818d1c7ee93fc999203b09f2629b2}\index{Core Data Structures and Utilities@{Core Data Structures and Utilities}!collect\_vars@{collect\_vars}}
+\index{collect\_vars@{collect\_vars}!Core Data Structures and Utilities@{Core Data Structures and Utilities}}
+\doxysubsubsection{\texorpdfstring{collect\_vars()}{collect\_vars()}}
+{\footnotesize\ttfamily \label{group___utilities_ga5b0818d1c7ee93fc999203b09f2629b2} 
+void collect\+\_\+vars (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{node}{, }\item[{set$<$ string $>$ \&}]{variables}{}\end{DoxyParamCaption})}
+
+
+
+Collects all unique variable names from a formula tree. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em node} & The root of the formula\textquotesingle{}s parse tree. \\
+\hline
+{\em variables} & A reference to a set where the variable names will be stored. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group___utilities_gafb0879e278cbcd6d4eabc494dde086b2}\index{Core Data Structures and Utilities@{Core Data Structures and Utilities}!copy\_tree@{copy\_tree}}
+\index{copy\_tree@{copy\_tree}!Core Data Structures and Utilities@{Core Data Structures and Utilities}}
+\doxysubsubsection{\texorpdfstring{copy\_tree()}{copy\_tree()}}
+{\footnotesize\ttfamily \label{group___utilities_gafb0879e278cbcd6d4eabc494dde086b2} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} copy\+\_\+tree (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{root}{}\end{DoxyParamCaption})}
+
+
+
+Creates a deep copy of a parse tree. 
+
+This is crucial for non-\/destructive transformations, like the CNF conversion, allowing the original tree to be preserved. 
+\begin{DoxyParams}{Parameters}
+{\em root} & The root of the tree to copy. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the root of the new, copied tree. 
+\end{DoxyReturn}
+\Hypertarget{group___utilities_ga39854cb60d8144b9b9e248cff0c59837}\index{Core Data Structures and Utilities@{Core Data Structures and Utilities}!parse\_atom@{parse\_atom}}
+\index{parse\_atom@{parse\_atom}!Core Data Structures and Utilities@{Core Data Structures and Utilities}}
+\doxysubsubsection{\texorpdfstring{parse\_atom()}{parse\_atom()}}
+{\footnotesize\ttfamily \label{group___utilities_ga39854cb60d8144b9b9e248cff0c59837} 
+string parse\+\_\+atom (\begin{DoxyParamCaption}\item[{const string \&}]{s}{, }\item[{size\+\_\+t \&}]{i}{}\end{DoxyParamCaption})}
+
+
+
+Parses an atomic variable from a string. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & The input string. \\
+\hline
+{\em i} & A reference to the current index in the string. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The parsed atom (variable name). 
+\end{DoxyReturn}
+\Hypertarget{group___utilities_ga97987110153d783aef25908fe33c12c5}\index{Core Data Structures and Utilities@{Core Data Structures and Utilities}!parse\_cnf\_file@{parse\_cnf\_file}}
+\index{parse\_cnf\_file@{parse\_cnf\_file}!Core Data Structures and Utilities@{Core Data Structures and Utilities}}
+\doxysubsubsection{\texorpdfstring{parse\_cnf\_file()}{parse\_cnf\_file()}}
+{\footnotesize\ttfamily \label{group___utilities_ga97987110153d783aef25908fe33c12c5} 
+string parse\+\_\+cnf\+\_\+file (\begin{DoxyParamCaption}\item[{const string \&}]{filename}{}\end{DoxyParamCaption})}
+
+
+
+Parses a DIMACS CNF file and returns a fully parenthesized infix formula. 
+
+This function provides an alternative input method by reading a standard DIMACS CNF file format. It translates the clauses into a single, large infix formula that the rest of the program can process. 
+\begin{DoxyParams}{Parameters}
+{\em filename} & The path to the .cnf file. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A string containing the fully parenthesized infix formula, or an empty string on error. 
+\end{DoxyReturn}
+\Hypertarget{group___utilities_gaace7e0add65b097e13ad6ca48aad0611}\index{Core Data Structures and Utilities@{Core Data Structures and Utilities}!skip\_ws@{skip\_ws}}
+\index{skip\_ws@{skip\_ws}!Core Data Structures and Utilities@{Core Data Structures and Utilities}}
+\doxysubsubsection{\texorpdfstring{skip\_ws()}{skip\_ws()}}
+{\footnotesize\ttfamily \label{group___utilities_gaace7e0add65b097e13ad6ca48aad0611} 
+void skip\+\_\+ws (\begin{DoxyParamCaption}\item[{const string \&}]{s}{, }\item[{size\+\_\+t \&}]{i}{}\end{DoxyParamCaption})}
+
+
+
+Skips whitespace characters in a string. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & The input string. \\
+\hline
+{\em i} & A reference to the current index in the string, which will be advanced past whitespace. \\
+\hline
+\end{DoxyParams}

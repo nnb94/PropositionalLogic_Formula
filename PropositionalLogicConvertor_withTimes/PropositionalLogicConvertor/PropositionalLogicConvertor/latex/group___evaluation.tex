@@ -1,0 +1,81 @@
+\doxysection{Formula Evaluation }
+\hypertarget{group___evaluation}{}\label{group___evaluation}\index{Formula Evaluation@{Formula Evaluation}}
+
+
+Functions for evaluating the truth value of a formula and generating truth tables.  
+
+
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{group___evaluation_ga3bb966af06e945d4c80d09c55bbc87a7}{evaluate}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}node, map$<$ string, bool $>$ \&assignment)
+\begin{DoxyCompactList}\small\item\em Evaluates the truth value of a formula represented by a parse tree. (Task 5) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group___evaluation_ga5b0818d1c7ee93fc999203b09f2629b2}{collect\+\_\+vars}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}node, set$<$ string $>$ \&variables)
+\begin{DoxyCompactList}\small\item\em Collects all unique variable names from a formula tree. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group___evaluation_ga634243424736a29f51c68c9ac9ab6414}{print\+\_\+truth\+\_\+table}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Prints the truth table for a given formula. (Task 5) \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Functions for evaluating the truth value of a formula and generating truth tables. 
+
+This module is responsible for the semantic analysis of the formula.
+\begin{DoxyItemize}
+\item {\bfseries{Task 5\+:}} The \doxylink{group___evaluation_ga3bb966af06e945d4c80d09c55bbc87a7}{evaluate()} function determines the formula\textquotesingle{}s truth value for a given assignment, while \doxylink{group___evaluation_ga634243424736a29f51c68c9ac9ab6414}{print\+\_\+truth\+\_\+table()} exhaustively checks all possible assignments and displays the results. 
+\end{DoxyItemize}
+
+\label{doc-func-members}
+\Hypertarget{group___evaluation_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group___evaluation_ga5b0818d1c7ee93fc999203b09f2629b2}\index{Formula Evaluation@{Formula Evaluation}!collect\_vars@{collect\_vars}}
+\index{collect\_vars@{collect\_vars}!Formula Evaluation@{Formula Evaluation}}
+\doxysubsubsection{\texorpdfstring{collect\_vars()}{collect\_vars()}}
+{\footnotesize\ttfamily \label{group___evaluation_ga5b0818d1c7ee93fc999203b09f2629b2} 
+void collect\+\_\+vars (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{node}{, }\item[{set$<$ string $>$ \&}]{variables}{}\end{DoxyParamCaption})}
+
+
+
+Collects all unique variable names from a formula tree. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em node} & The root of the formula\textquotesingle{}s parse tree. \\
+\hline
+{\em variables} & A reference to a set where the variable names will be stored. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group___evaluation_ga3bb966af06e945d4c80d09c55bbc87a7}\index{Formula Evaluation@{Formula Evaluation}!evaluate@{evaluate}}
+\index{evaluate@{evaluate}!Formula Evaluation@{Formula Evaluation}}
+\doxysubsubsection{\texorpdfstring{evaluate()}{evaluate()}}
+{\footnotesize\ttfamily \label{group___evaluation_ga3bb966af06e945d4c80d09c55bbc87a7} 
+bool evaluate (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{node}{, }\item[{map$<$ string, bool $>$ \&}]{assignment}{}\end{DoxyParamCaption})}
+
+
+
+Evaluates the truth value of a formula represented by a parse tree. (Task 5) 
+
+Traverses the tree bottom-\/up, calculating the truth value based on a given variable assignment. 
+\begin{DoxyParams}{Parameters}
+{\em node} & The root of the formula\textquotesingle{}s parse tree. \\
+\hline
+{\em assignment} & A map from variable names to their boolean truth values. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+{\ttfamily true} if the formula evaluates to true, {\ttfamily false} otherwise. 
+\end{DoxyReturn}
+\Hypertarget{group___evaluation_ga634243424736a29f51c68c9ac9ab6414}\index{Formula Evaluation@{Formula Evaluation}!print\_truth\_table@{print\_truth\_table}}
+\index{print\_truth\_table@{print\_truth\_table}!Formula Evaluation@{Formula Evaluation}}
+\doxysubsubsection{\texorpdfstring{print\_truth\_table()}{print\_truth\_table()}}
+{\footnotesize\ttfamily \label{group___evaluation_ga634243424736a29f51c68c9ac9ab6414} 
+void print\+\_\+truth\+\_\+table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{root}{}\end{DoxyParamCaption})}
+
+
+
+Prints the truth table for a given formula. (Task 5) 
+
+Iterates through all 2\texorpdfstring{$^\wedge$}{\string^}n possible truth assignments for the n variables in the formula and prints the resulting truth value for each assignment. 
+\begin{DoxyParams}{Parameters}
+{\em root} & The root of the formula\textquotesingle{}s parse tree. \\
+\hline
+\end{DoxyParams}

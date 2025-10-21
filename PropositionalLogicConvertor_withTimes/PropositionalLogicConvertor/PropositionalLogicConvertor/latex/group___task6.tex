@@ -1,0 +1,265 @@
+\doxysection{Task 6\+: CNF Conversion }
+\hypertarget{group___task6}{}\label{group___task6}\index{Task 6: CNF Conversion@{Task 6: CNF Conversion}}
+
+
+Functions for Task 6\+: Converting a formula to Conjunctive Normal Form.  
+
+
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task6_ga4f463506de7c891a6bf5303a86e7f0fa}{impl\+\_\+free}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Step 1 of CNF Conversion\+: Removes implications from the formula. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task6_gac9d196845cc97007640acae605d0d181}{nnf}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Step 2 of CNF Conversion\+: Converts the formula to Negation Normal Form (NNF). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task6_ga3c094b23faab9a38d580b38f0772215e}{distribute}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}eta1, \mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}eta2)
+\begin{DoxyCompactList}\small\item\em Helper for Step 3 of CNF Conversion\+: Distributes disjunctions over conjunctions. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task6_ga586a2c4fab467c779069c701560ce6c7}{distribute\+\_\+tree}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Main function for Step 3 of CNF Conversion\+: Applies the distribution rule across an entire tree. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{group___task6_gaba06267b1d389828420bc89e58ea4fd0}{are\+\_\+equivalent\+\_\+literals}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}n1, \mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}n2)
+\begin{DoxyCompactList}\small\item\em Helper to check if two nodes are equivalent literals. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group___task6_ga856c3b7ded5d1374bafe202f8f2701aa}{collect\+\_\+literals\+\_\+from\+\_\+clause}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}node, vector$<$ \mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} $>$ \&literals)
+\begin{DoxyCompactList}\small\item\em Collects all literals from a clause (disjunction). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task6_ga5a4f7e8b33bab53e8434e35b2e09cb6a}{build\+\_\+clause\+\_\+from\+\_\+literals}} (vector$<$ \mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} $>$ \&literals)
+\begin{DoxyCompactList}\small\item\em Builds a clause from a list of unique literals. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task6_ga9999226a85046034753cdffd94234618}{simplify\+\_\+clause}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}clause)
+\begin{DoxyCompactList}\small\item\em Simplifies a clause by removing duplicate literals. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task6_gafae31878b709ca947786fe8785321861}{simplify\+\_\+cnf}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Simplifies a CNF formula by removing duplicate literals in clauses. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{group___task6_ga200530e908a0f82ed879d14270c8bb16}{literal\+\_\+in\+\_\+clause}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}literal, \mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}clause)
+\begin{DoxyCompactList}\small\item\em Checks if a literal appears in a clause. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task6_ga29df4b3d0082e247147b9e2b4377dc6d}{apply\+\_\+absorption}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Applies absorption law\+: A \texorpdfstring{$\ast$}{*} (A + B) = A. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___task6_gaa2a4fec9c418b7c081daff35002be63f}{cnf}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Main function for Task 6. Converts a formula into Conjunctive Normal Form (CNF). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Functions for Task 6\+: Converting a formula to Conjunctive Normal Form. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group___task6_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group___task6_ga29df4b3d0082e247147b9e2b4377dc6d}\index{Task 6: CNF Conversion@{Task 6: CNF Conversion}!apply\_absorption@{apply\_absorption}}
+\index{apply\_absorption@{apply\_absorption}!Task 6: CNF Conversion@{Task 6: CNF Conversion}}
+\doxysubsubsection{\texorpdfstring{apply\_absorption()}{apply\_absorption()}}
+{\footnotesize\ttfamily \label{group___task6_ga29df4b3d0082e247147b9e2b4377dc6d} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} apply\+\_\+absorption (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{root}{}\end{DoxyParamCaption})}
+
+
+
+Applies absorption law\+: A \texorpdfstring{$\ast$}{*} (A + B) = A. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em root} & The root of the CNF formula. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A simplified CNF formula with absorption applied. 
+\end{DoxyReturn}
+\Hypertarget{group___task6_gaba06267b1d389828420bc89e58ea4fd0}\index{Task 6: CNF Conversion@{Task 6: CNF Conversion}!are\_equivalent\_literals@{are\_equivalent\_literals}}
+\index{are\_equivalent\_literals@{are\_equivalent\_literals}!Task 6: CNF Conversion@{Task 6: CNF Conversion}}
+\doxysubsubsection{\texorpdfstring{are\_equivalent\_literals()}{are\_equivalent\_literals()}}
+{\footnotesize\ttfamily \label{group___task6_gaba06267b1d389828420bc89e58ea4fd0} 
+bool are\+\_\+equivalent\+\_\+literals (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{n1}{, }\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{n2}{}\end{DoxyParamCaption})}
+
+
+
+Helper to check if two nodes are equivalent literals. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em n1} & First node. \\
+\hline
+{\em n2} & Second node. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+{\ttfamily true} if they represent the same literal, {\ttfamily false} otherwise. 
+\end{DoxyReturn}
+\Hypertarget{group___task6_ga5a4f7e8b33bab53e8434e35b2e09cb6a}\index{Task 6: CNF Conversion@{Task 6: CNF Conversion}!build\_clause\_from\_literals@{build\_clause\_from\_literals}}
+\index{build\_clause\_from\_literals@{build\_clause\_from\_literals}!Task 6: CNF Conversion@{Task 6: CNF Conversion}}
+\doxysubsubsection{\texorpdfstring{build\_clause\_from\_literals()}{build\_clause\_from\_literals()}}
+{\footnotesize\ttfamily \label{group___task6_ga5a4f7e8b33bab53e8434e35b2e09cb6a} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} build\+\_\+clause\+\_\+from\+\_\+literals (\begin{DoxyParamCaption}\item[{vector$<$ \mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} $>$ \&}]{literals}{}\end{DoxyParamCaption})}
+
+
+
+Builds a clause from a list of unique literals. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em literals} & Vector of literal nodes. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A node representing the disjunction of all literals. 
+\end{DoxyReturn}
+\Hypertarget{group___task6_gaa2a4fec9c418b7c081daff35002be63f}\index{Task 6: CNF Conversion@{Task 6: CNF Conversion}!cnf@{cnf}}
+\index{cnf@{cnf}!Task 6: CNF Conversion@{Task 6: CNF Conversion}}
+\doxysubsubsection{\texorpdfstring{cnf()}{cnf()}}
+{\footnotesize\ttfamily \label{group___task6_gaa2a4fec9c418b7c081daff35002be63f} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} cnf (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{root}{}\end{DoxyParamCaption})}
+
+
+
+Main function for Task 6. Converts a formula into Conjunctive Normal Form (CNF). 
+
+This function orchestrates the three-\/step CNF conversion pipeline with simplification. 
+\begin{DoxyParams}{Parameters}
+{\em root} & The root of the original parse tree. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A new parse tree in CNF. 
+\end{DoxyReturn}
+\Hypertarget{group___task6_ga856c3b7ded5d1374bafe202f8f2701aa}\index{Task 6: CNF Conversion@{Task 6: CNF Conversion}!collect\_literals\_from\_clause@{collect\_literals\_from\_clause}}
+\index{collect\_literals\_from\_clause@{collect\_literals\_from\_clause}!Task 6: CNF Conversion@{Task 6: CNF Conversion}}
+\doxysubsubsection{\texorpdfstring{collect\_literals\_from\_clause()}{collect\_literals\_from\_clause()}}
+{\footnotesize\ttfamily \label{group___task6_ga856c3b7ded5d1374bafe202f8f2701aa} 
+void collect\+\_\+literals\+\_\+from\+\_\+clause (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{node}{, }\item[{vector$<$ \mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} $>$ \&}]{literals}{}\end{DoxyParamCaption})}
+
+
+
+Collects all literals from a clause (disjunction). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em node} & The root of the clause. \\
+\hline
+{\em literals} & A vector to store the collected literals. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group___task6_ga3c094b23faab9a38d580b38f0772215e}\index{Task 6: CNF Conversion@{Task 6: CNF Conversion}!distribute@{distribute}}
+\index{distribute@{distribute}!Task 6: CNF Conversion@{Task 6: CNF Conversion}}
+\doxysubsubsection{\texorpdfstring{distribute()}{distribute()}}
+{\footnotesize\ttfamily \label{group___task6_ga3c094b23faab9a38d580b38f0772215e} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} distribute (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{eta1}{, }\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{eta2}{}\end{DoxyParamCaption})}
+
+
+
+Helper for Step 3 of CNF Conversion\+: Distributes disjunctions over conjunctions. 
+
+Implements the distributive law {\ttfamily A + (B \texorpdfstring{$\ast$}{*} C)} becomes {\ttfamily (A + B) \texorpdfstring{$\ast$}{*} (A + C)}. 
+\begin{DoxyParams}{Parameters}
+{\em eta1} & The first disjunct. \\
+\hline
+{\em eta2} & The second disjunct. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The resulting tree after distribution. 
+\end{DoxyReturn}
+\Hypertarget{group___task6_ga586a2c4fab467c779069c701560ce6c7}\index{Task 6: CNF Conversion@{Task 6: CNF Conversion}!distribute\_tree@{distribute\_tree}}
+\index{distribute\_tree@{distribute\_tree}!Task 6: CNF Conversion@{Task 6: CNF Conversion}}
+\doxysubsubsection{\texorpdfstring{distribute\_tree()}{distribute\_tree()}}
+{\footnotesize\ttfamily \label{group___task6_ga586a2c4fab467c779069c701560ce6c7} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} distribute\+\_\+tree (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{root}{}\end{DoxyParamCaption})}
+
+
+
+Main function for Step 3 of CNF Conversion\+: Applies the distribution rule across an entire tree. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em root} & The root of the NNF parse tree. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The resulting tree after distribution. 
+\end{DoxyReturn}
+\Hypertarget{group___task6_ga4f463506de7c891a6bf5303a86e7f0fa}\index{Task 6: CNF Conversion@{Task 6: CNF Conversion}!impl\_free@{impl\_free}}
+\index{impl\_free@{impl\_free}!Task 6: CNF Conversion@{Task 6: CNF Conversion}}
+\doxysubsubsection{\texorpdfstring{impl\_free()}{impl\_free()}}
+{\footnotesize\ttfamily \label{group___task6_ga4f463506de7c891a6bf5303a86e7f0fa} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} impl\+\_\+free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{root}{}\end{DoxyParamCaption})}
+
+
+
+Step 1 of CNF Conversion\+: Removes implications from the formula. 
+
+Replaces every subformula {\ttfamily A \texorpdfstring{$>$}{>} B} with its equivalent {\ttfamily \texorpdfstring{$\sim$}{\string~}A + B}. 
+\begin{DoxyParams}{Parameters}
+{\em root} & The root of the parse tree. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A new parse tree with implications removed. 
+\end{DoxyReturn}
+\Hypertarget{group___task6_ga200530e908a0f82ed879d14270c8bb16}\index{Task 6: CNF Conversion@{Task 6: CNF Conversion}!literal\_in\_clause@{literal\_in\_clause}}
+\index{literal\_in\_clause@{literal\_in\_clause}!Task 6: CNF Conversion@{Task 6: CNF Conversion}}
+\doxysubsubsection{\texorpdfstring{literal\_in\_clause()}{literal\_in\_clause()}}
+{\footnotesize\ttfamily \label{group___task6_ga200530e908a0f82ed879d14270c8bb16} 
+bool literal\+\_\+in\+\_\+clause (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{literal}{, }\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{clause}{}\end{DoxyParamCaption})}
+
+
+
+Checks if a literal appears in a clause. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em literal} & The literal to search for. \\
+\hline
+{\em clause} & The clause to search in. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+{\ttfamily true} if the literal appears in the clause, {\ttfamily false} otherwise. 
+\end{DoxyReturn}
+\Hypertarget{group___task6_gac9d196845cc97007640acae605d0d181}\index{Task 6: CNF Conversion@{Task 6: CNF Conversion}!nnf@{nnf}}
+\index{nnf@{nnf}!Task 6: CNF Conversion@{Task 6: CNF Conversion}}
+\doxysubsubsection{\texorpdfstring{nnf()}{nnf()}}
+{\footnotesize\ttfamily \label{group___task6_gac9d196845cc97007640acae605d0d181} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} nnf (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{root}{}\end{DoxyParamCaption})}
+
+
+
+Step 2 of CNF Conversion\+: Converts the formula to Negation Normal Form (NNF). 
+
+Pushes negations inwards using De Morgan\textquotesingle{}s laws and eliminates double negations. 
+\begin{DoxyParams}{Parameters}
+{\em root} & The root of the implication-\/free parse tree. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A new parse tree in NNF. 
+\end{DoxyReturn}
+\Hypertarget{group___task6_ga9999226a85046034753cdffd94234618}\index{Task 6: CNF Conversion@{Task 6: CNF Conversion}!simplify\_clause@{simplify\_clause}}
+\index{simplify\_clause@{simplify\_clause}!Task 6: CNF Conversion@{Task 6: CNF Conversion}}
+\doxysubsubsection{\texorpdfstring{simplify\_clause()}{simplify\_clause()}}
+{\footnotesize\ttfamily \label{group___task6_ga9999226a85046034753cdffd94234618} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} simplify\+\_\+clause (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{clause}{}\end{DoxyParamCaption})}
+
+
+
+Simplifies a clause by removing duplicate literals. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em clause} & The clause to simplify. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A simplified clause. 
+\end{DoxyReturn}
+\Hypertarget{group___task6_gafae31878b709ca947786fe8785321861}\index{Task 6: CNF Conversion@{Task 6: CNF Conversion}!simplify\_cnf@{simplify\_cnf}}
+\index{simplify\_cnf@{simplify\_cnf}!Task 6: CNF Conversion@{Task 6: CNF Conversion}}
+\doxysubsubsection{\texorpdfstring{simplify\_cnf()}{simplify\_cnf()}}
+{\footnotesize\ttfamily \label{group___task6_gafae31878b709ca947786fe8785321861} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} simplify\+\_\+cnf (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{root}{}\end{DoxyParamCaption})}
+
+
+
+Simplifies a CNF formula by removing duplicate literals in clauses. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em root} & The root of the CNF formula. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A simplified CNF formula. 
+\end{DoxyReturn}

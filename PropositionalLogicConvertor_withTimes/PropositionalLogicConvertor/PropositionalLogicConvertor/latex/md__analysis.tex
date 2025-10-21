@@ -1,0 +1,58 @@
+\chapter{Output, Efficiency \& Memory Usage Analysis }
+\hypertarget{md__analysis}{}\label{md__analysis}\index{Output, Efficiency \& Memory Usage Analysis@{Output, Efficiency \& Memory Usage Analysis}}
+\label{md__analysis_autotoc_md0}%
+\Hypertarget{md__analysis_autotoc_md0}%
+
+
+References Used\+: (\href{https://yuchen52.medium.com/profiling-with-gprof-64-bit-window-7-5e06ef614ba8}{\texttt{https\+://yuchen52.\+medium.\+com/profiling-\/with-\/gprof-\/64-\/bit-\/window-\/7-\/5e06ef614ba8}})
+
+We chose to use C because of the fact that we thought, it would be a good learning experience for us if we use our C knowledge, and put it to use here instead of learning C++ again and shifting to another language\hypertarget{md__analysis_autotoc_md1}{}\doxysection{\texorpdfstring{Graphs}{Graphs}}\label{md__analysis_autotoc_md1}
+\hypertarget{md__analysis_autotoc_md2}{}\doxysubsection{\texorpdfstring{Analysis 1}{Analysis 1}}\label{md__analysis_autotoc_md2}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Function\ =\ (a+((b>c)>d)*e)>f}
+\DoxyCodeLine{Inputs\ -\/\ a=0,\ b=1,\ c=0,\ d=0,\ e=1,\ f=1}
+\DoxyCodeLine{Result\ =\ 1}
+
+\end{DoxyCode}
+   \hypertarget{md__analysis_autotoc_md3}{}\doxysubsection{\texorpdfstring{Analysis 2}{Analysis 2}}\label{md__analysis_autotoc_md3}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Function\ =\ (a+b+c)*d}
+\DoxyCodeLine{Inputs\ -\/\ a=1,\ b=0,\ c=0,\ d=1}
+\DoxyCodeLine{Result\ =\ 1}
+
+\end{DoxyCode}
+   \hypertarget{md__analysis_autotoc_md4}{}\doxysubsection{\texorpdfstring{Analysis 3}{Analysis 3}}\label{md__analysis_autotoc_md4}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Function\ =\ ((a+b)>c)>d}
+\DoxyCodeLine{Inputs\ -\/\ a=1,\ b=0,\ c=0,\ d=0}
+\DoxyCodeLine{Result\ =\ 1}
+
+\end{DoxyCode}
+   \hypertarget{md__analysis_autotoc_md5}{}\doxysubsection{\texorpdfstring{Analysis 4}{Analysis 4}}\label{md__analysis_autotoc_md5}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Function\ =\ ((\string~a)*b)>(c+(d*e))}
+\DoxyCodeLine{Inputs\ -\/\ a=1,\ b=0,\ c=0,\ d=1,\ e=0}
+\DoxyCodeLine{Result\ =\ 1}
+
+\end{DoxyCode}
+   \hypertarget{md__analysis_autotoc_md6}{}\doxysubsection{\texorpdfstring{Analysis 5}{Analysis 5}}\label{md__analysis_autotoc_md6}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Function\ \ =\ (\string~a)+(b*c)}
+\DoxyCodeLine{Inputs\ -\/\ a=0,\ b=0,\ c=0}
+\DoxyCodeLine{Result\ =\ 1}
+
+\end{DoxyCode}
+   \hypertarget{md__analysis_autotoc_md7}{}\doxysubsection{\texorpdfstring{Analysis 6}{Analysis 6}}\label{md__analysis_autotoc_md7}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Function\ \ =\ ((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)+((((a+b)*(\string~c))+d)>e)}
+\DoxyCodeLine{Inputs\ -\/\ a=1,\ b=0,\ c=1,\ d=0,\ e=1}
+\DoxyCodeLine{Result\ =\ 1}
+
+\end{DoxyCode}
+      

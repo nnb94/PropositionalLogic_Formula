@@ -1,0 +1,62 @@
+\doxysection{Task 1\+: Infix to Prefix Conversion }
+\hypertarget{group___task1}{}\label{group___task1}\index{Task 1: Infix to Prefix Conversion@{Task 1: Infix to Prefix Conversion}}
+
+
+Functions for Task 1\+: Converting an infix formula to prefix notation.  
+
+
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+string \mbox{\hyperlink{group___task1_ga3d858bd4ca7c4e9195b2d68537177367}{infix\+\_\+to\+\_\+prefix\+\_\+rec}} (const string \&s, size\+\_\+t \&i)
+\begin{DoxyCompactList}\small\item\em Recursively converts a fully parenthesized infix formula to prefix notation. \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{group___task1_ga6c9aef7d85a2e4a711a4ca10fe398109}{infix\+\_\+to\+\_\+prefix}} (const string \&infix)
+\begin{DoxyCompactList}\small\item\em Main function for Task 1. Converts an infix formula to prefix notation. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Functions for Task 1\+: Converting an infix formula to prefix notation. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{group___task1_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group___task1_ga6c9aef7d85a2e4a711a4ca10fe398109}\index{Task 1: Infix to Prefix Conversion@{Task 1: Infix to Prefix Conversion}!infix\_to\_prefix@{infix\_to\_prefix}}
+\index{infix\_to\_prefix@{infix\_to\_prefix}!Task 1: Infix to Prefix Conversion@{Task 1: Infix to Prefix Conversion}}
+\doxysubsubsection{\texorpdfstring{infix\_to\_prefix()}{infix\_to\_prefix()}}
+{\footnotesize\ttfamily \label{group___task1_ga6c9aef7d85a2e4a711a4ca10fe398109} 
+string infix\+\_\+to\+\_\+prefix (\begin{DoxyParamCaption}\item[{const string \&}]{infix}{}\end{DoxyParamCaption})}
+
+
+
+Main function for Task 1. Converts an infix formula to prefix notation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em infix} & The infix formula string. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The corresponding prefix formula string. 
+\end{DoxyReturn}
+\Hypertarget{group___task1_ga3d858bd4ca7c4e9195b2d68537177367}\index{Task 1: Infix to Prefix Conversion@{Task 1: Infix to Prefix Conversion}!infix\_to\_prefix\_rec@{infix\_to\_prefix\_rec}}
+\index{infix\_to\_prefix\_rec@{infix\_to\_prefix\_rec}!Task 1: Infix to Prefix Conversion@{Task 1: Infix to Prefix Conversion}}
+\doxysubsubsection{\texorpdfstring{infix\_to\_prefix\_rec()}{infix\_to\_prefix\_rec()}}
+{\footnotesize\ttfamily \label{group___task1_ga3d858bd4ca7c4e9195b2d68537177367} 
+string infix\+\_\+to\+\_\+prefix\+\_\+rec (\begin{DoxyParamCaption}\item[{const string \&}]{s}{, }\item[{size\+\_\+t \&}]{i}{}\end{DoxyParamCaption})}
+
+
+
+Recursively converts a fully parenthesized infix formula to prefix notation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & The infix formula string. \\
+\hline
+{\em i} & A reference to the current position in the string. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The prefix representation of the subformula. 
+\end{DoxyReturn}

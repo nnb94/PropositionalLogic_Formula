@@ -1,0 +1,138 @@
+\doxysection{CNF Conversion }
+\hypertarget{group___cnf_conversion}{}\label{group___cnf_conversion}\index{CNF Conversion@{CNF Conversion}}
+
+
+Functions for converting a parse tree into its Conjunctive Normal Form (CNF).  
+
+
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___cnf_conversion_ga4f463506de7c891a6bf5303a86e7f0fa}{impl\+\_\+free}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em (Step 1) Removes implications from the formula. (IMPL\+\_\+\+FREE) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___cnf_conversion_gac9d196845cc97007640acae605d0d181}{nnf}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em (Step 2) Converts the formula to Negation Normal Form (NNF). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___cnf_conversion_ga3c094b23faab9a38d580b38f0772215e}{distribute}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}eta1, \mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}eta2)
+\begin{DoxyCompactList}\small\item\em (Step 3 helper) Distributes disjunctions over conjunctions. (DISTR) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___cnf_conversion_ga586a2c4fab467c779069c701560ce6c7}{distribute\+\_\+tree}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em (Step 3 main) Applies the distribution rule across an entire tree. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group___cnf_conversion_gaa2a4fec9c418b7c081daff35002be63f}{cnf}} (\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}root)
+\begin{DoxyCompactList}\small\item\em Converts a formula into Conjunctive Normal Form (CNF). (Task 6) \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Functions for converting a parse tree into its Conjunctive Normal Form (CNF). 
+
+This module implements the multi-\/step algorithm for converting a formula to CNF, which is central to {\bfseries{Task 6}}.
+\begin{DoxyEnumerate}
+\item \doxylink{group___cnf_conversion_ga4f463506de7c891a6bf5303a86e7f0fa}{impl\+\_\+free()} \+: Eliminates implication operators.
+\item \doxylink{group___cnf_conversion_gac9d196845cc97007640acae605d0d181}{nnf()} \+: Converts to Negation Normal Form.
+\item \doxylink{group___cnf_conversion_ga586a2c4fab467c779069c701560ce6c7}{distribute\+\_\+tree()} \+: Distributes disjunctions over conjunctions to finalize the CNF structure. 
+\end{DoxyEnumerate}
+
+\label{doc-func-members}
+\Hypertarget{group___cnf_conversion_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{group___cnf_conversion_gaa2a4fec9c418b7c081daff35002be63f}\index{CNF Conversion@{CNF Conversion}!cnf@{cnf}}
+\index{cnf@{cnf}!CNF Conversion@{CNF Conversion}}
+\doxysubsubsection{\texorpdfstring{cnf()}{cnf()}}
+{\footnotesize\ttfamily \label{group___cnf_conversion_gaa2a4fec9c418b7c081daff35002be63f} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} cnf (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{root}{}\end{DoxyParamCaption})}
+
+
+
+Converts a formula into Conjunctive Normal Form (CNF). (Task 6) 
+
+This is a pipeline of three transformations\+:
+\begin{DoxyEnumerate}
+\item {\ttfamily impl\+\_\+free}\+: Removes implications.
+\item {\ttfamily nnf}\+: Converts to Negation Normal Form.
+\item {\ttfamily distribute\+\_\+tree}\+: Distributes ORs over ANDs to achieve CNF. 
+\begin{DoxyParams}{Parameters}
+{\em root} & The root of the original parse tree. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A new parse tree in CNF. 
+\end{DoxyReturn}
+
+\end{DoxyEnumerate}\Hypertarget{group___cnf_conversion_ga3c094b23faab9a38d580b38f0772215e}\index{CNF Conversion@{CNF Conversion}!distribute@{distribute}}
+\index{distribute@{distribute}!CNF Conversion@{CNF Conversion}}
+\doxysubsubsection{\texorpdfstring{distribute()}{distribute()}}
+{\footnotesize\ttfamily \label{group___cnf_conversion_ga3c094b23faab9a38d580b38f0772215e} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} distribute (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{eta1}{, }\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{eta2}{}\end{DoxyParamCaption})}
+
+
+
+(Step 3 helper) Distributes disjunctions over conjunctions. (DISTR) 
+
+Implements the rule {\ttfamily A + (B \texorpdfstring{$\ast$}{*} C)} becomes {\ttfamily (A + B) \texorpdfstring{$\ast$}{*} (A + C)}. 
+\begin{DoxyParams}{Parameters}
+{\em eta1} & The first disjunct. \\
+\hline
+{\em eta2} & The second disjunct. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The resulting tree after distribution. 
+\end{DoxyReturn}
+\Hypertarget{group___cnf_conversion_ga586a2c4fab467c779069c701560ce6c7}\index{CNF Conversion@{CNF Conversion}!distribute\_tree@{distribute\_tree}}
+\index{distribute\_tree@{distribute\_tree}!CNF Conversion@{CNF Conversion}}
+\doxysubsubsection{\texorpdfstring{distribute\_tree()}{distribute\_tree()}}
+{\footnotesize\ttfamily \label{group___cnf_conversion_ga586a2c4fab467c779069c701560ce6c7} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} distribute\+\_\+tree (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{root}{}\end{DoxyParamCaption})}
+
+
+
+(Step 3 main) Applies the distribution rule across an entire tree. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em root} & The root of the NNF parse tree. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The resulting tree after distribution. 
+\end{DoxyReturn}
+\Hypertarget{group___cnf_conversion_ga4f463506de7c891a6bf5303a86e7f0fa}\index{CNF Conversion@{CNF Conversion}!impl\_free@{impl\_free}}
+\index{impl\_free@{impl\_free}!CNF Conversion@{CNF Conversion}}
+\doxysubsubsection{\texorpdfstring{impl\_free()}{impl\_free()}}
+{\footnotesize\ttfamily \label{group___cnf_conversion_ga4f463506de7c891a6bf5303a86e7f0fa} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} impl\+\_\+free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{root}{}\end{DoxyParamCaption})}
+
+
+
+(Step 1) Removes implications from the formula. (IMPL\+\_\+\+FREE) 
+
+Traverses the tree and replaces every subformula {\ttfamily A \texorpdfstring{$>$}{>} B} with {\ttfamily \texorpdfstring{$\sim$}{\string~}A + B}. 
+\begin{DoxyParams}{Parameters}
+{\em root} & The root of the parse tree. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A new parse tree with implications removed. 
+\end{DoxyReturn}
+\Hypertarget{group___cnf_conversion_gac9d196845cc97007640acae605d0d181}\index{CNF Conversion@{CNF Conversion}!nnf@{nnf}}
+\index{nnf@{nnf}!CNF Conversion@{CNF Conversion}}
+\doxysubsubsection{\texorpdfstring{nnf()}{nnf()}}
+{\footnotesize\ttfamily \label{group___cnf_conversion_gac9d196845cc97007640acae605d0d181} 
+\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*} nnf (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_node}{Node}} \texorpdfstring{$\ast$}{*}}]{root}{}\end{DoxyParamCaption})}
+
+
+
+(Step 2) Converts the formula to Negation Normal Form (NNF). 
+
+Pushes negations inwards using De Morgan\textquotesingle{}s laws and eliminates double negations.
+\begin{DoxyItemize}
+\item {\ttfamily \texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}A} becomes {\ttfamily A}
+\item {\ttfamily \texorpdfstring{$\sim$}{\string~}(A + B)} becomes {\ttfamily \texorpdfstring{$\sim$}{\string~}A \texorpdfstring{$\ast$}{*} \texorpdfstring{$\sim$}{\string~}B}
+\item {\ttfamily \texorpdfstring{$\sim$}{\string~}(A \texorpdfstring{$\ast$}{*} B)} becomes {\ttfamily \texorpdfstring{$\sim$}{\string~}A + \texorpdfstring{$\sim$}{\string~}B} 
+\begin{DoxyParams}{Parameters}
+{\em root} & The root of the implication-\/free parse tree. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A new parse tree in NNF. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}
